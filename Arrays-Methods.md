@@ -12,7 +12,7 @@ Method description | Returns | Changes the array | Does not change the array |
 [*shift();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/shift) Remove from the front of an Array | that removed **element** | :heavy_check_mark: | :heavy_multiplication_x: |
 [*push();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push) Add to the end of an Array | new **length** of the array | :heavy_check_mark: | :heavy_multiplication_x: |
 [*pop();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/pop) Remove from the end of an Array | that removed **element** | :heavy_check_mark: | :heavy_multiplication_x: |
-[*sort();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) Sorts the elements of an array | sorted **array** |:heavy_check_mark: | :heavy_multiplication_x: |
+[*sort();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) Sorts the elements of an array. Converting the elements into strings, then comparing their sequences of UTF-16 code | sorted **array** |:heavy_check_mark: | :heavy_multiplication_x: |
 [*reverse();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reverse) Reverses an array | reversed **array** | :heavy_check_mark: | :heavy_multiplication_x: |
 [*indexOf();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf) Default finds the index of the first met search item | the first met **index**, or **-1** if it is not present | :heavy_multiplication_x: | :heavy_check_mark: |
 [*includes();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/includes) Determines whether an array includes a certain value | **true**, or **false** | :heavy_multiplication_x: | :heavy_check_mark: |
@@ -26,15 +26,16 @@ Method description | Returns | Changes the array | Does not change the array |
  |  |  |  |  | 
 ---
 ## :sparkles: Table with simple examples:
-*For examles used this initial array:* ```let arr = ['a', 'b', 'c'];```
+*For examles used this initial array:* ```let arr = ['a', 'b'];```
 
 Examples | Returns | Original array |
 ------------ | ------------- |------------- |
-```arr.unshift('some');``` | ```4``` | **```['some', 'a', 'b', 'c']```** |
-```arr.shift();``` | ```some``` | **```['a', 'b', 'c']```** |  |
-```arr.push('some');``` | ```4``` | **```['a', 'b', 'c', 'some']```** |
-```arr.pop();``` | ```some``` | **```['a', 'b', 'c']```** |
-```arr.sort((a, b) => { if (a < b) return true; });``` | ```['c', 'b', 'a']``` | **```['c', 'b', 'a']```** |
+```arr.unshift('some1');``` | ```4``` | **```['some1', 'a', 'b']```** |
+```arr.shift();``` | ```some1``` | **```['a', 'b']```** |  |
+```arr.push('c', 'some2');``` | ```4``` | **```['a', 'b', 'c', 'some2']```** |
+```arr.pop();``` | ```some2``` | **```['a', 'b', 'c']```** |
+*`1 instance:`* ```arr.sort((a, b) => b.localeCompare(a));``` | ```['c', 'b', 'a']``` | **```['c', 'b', 'a']```** |
+*`2 instance:`* ```arr.sort((a, b) => a < b);``` | ```['c', 'b', 'a']``` | **```['c', 'b', 'a']```** |
 ```arr.reverse();``` | ```['a', 'b', 'c']``` | **```['a', 'b', 'c']```** |
 ```arr.indexOf('c', 1);``` | ```2``` | ```['a', 'b', 'c']``` |
 ```arr.include('d');``` | ```false``` | ```['a', 'b', 'c']``` |
@@ -46,9 +47,10 @@ Examples | Returns | Original array |
 *`1 instance:`* ```arr.slice(1, 2);``` | **new array:** ```['b']``` | ```['a', 'b', 'c']``` |
 *`2 instance:`* ```arr.slice(0);``` | **new array:** ```['a', 'b', 'c']``` | ```['a', 'b', 'c']``` |
 *`1 instance:`* ```arr.splice(2, 1);``` | **new array:** ```['c']``` | **```['a', 'b']```** |
-*`2 instance:`* ```arr.splice(0, 2, 'ab', 'cd', 'ef', '...');``` | **new array:** ```['a', 'b']``` | **```['ab', 'cd', 'ef', '...']```** |
+*`2 instance:`* ```arr.splice(1, 0, 'some');``` | **new array:** ```[]``` | **```['a', 'some', 'b']```** |
+*`3 instance:`* ```arr.splice(0, 3, 'ab', 'cd', 'ef', '...');``` | **new array:** ```['a', 'some', 'b']``` | **```['ab', 'cd', 'ef', '...']```** |
 |  |  |  |
 
-*The initial array: ```arr = ['a', 'b', 'c']``` after was modified by applied methods, now looks like this: ```arr = ['ab', 'cd', 'ef', '...']```*
+*The initial array: ```arr = ['a', 'b']``` after was modified by applied methods, now looks like this: ```arr = ['ab', 'cd', 'ef', '...']```*
 
 ---
