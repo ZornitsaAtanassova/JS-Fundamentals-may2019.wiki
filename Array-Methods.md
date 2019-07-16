@@ -1,10 +1,10 @@
-## _<p align=center>A simple description of the arrays methods</p>_
+## _<p align=center>A simple description of the array methods</p>_
 _<p align=center>I hope it is useful to you as well!</p>_
 
 
 ***
 
-## :sparkles: Table of frequently used arrays methods:
+## :sparkles: Table of frequently used array methods:
 
 Method description | Returns | Changes the array | Does not change the array |
 ------------ | ------------- |------------- | ------------- |
