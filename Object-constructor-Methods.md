@@ -26,29 +26,14 @@ Method description | Returns | Changes the array | Does not change the array |
  |  |  |  |  | 
 ---
 ## :sparkles: Table with simple examples:
-*For examles used this initial array:* ```let arr = ['a', 'b'];```
+*For examles used this initial object:* ```let obj = {firstName: 'John', lastName: 'Doe', age: 20};```
 
-Examples | Returns | Original array |
------------- | ------------- |------------- |
-```arr.unshift('some1');``` | ```4``` | **```['some1', 'a', 'b']```** |
-```arr.shift();``` | ```some1``` | **```['a', 'b']```** |  |
-```arr.push('c', 'some2');``` | ```4``` | **```['a', 'b', 'c', 'some2']```** |
-```arr.pop();``` | ```some2``` | **```['a', 'b', 'c']```** |
-*`1 instance:`* ```arr.sort((a, b) => b.localeCompare(a));``` | ```['c', 'b', 'a']``` | **```['c', 'b', 'a']```** |
-*`2 instance:`* ```arr.sort((a, b) => a < b);``` | ```['c', 'b', 'a']``` | **```['c', 'b', 'a']```** |
-```arr.reverse();``` | ```['a', 'b', 'c']``` | **```['a', 'b', 'c']```** |
-```arr.indexOf('c', 1);``` | ```2``` | ```['a', 'b', 'c']``` |
-```arr.include('d');``` | ```false``` | ```['a', 'b', 'c']``` |
-```arr.join(' - ');``` | ```a - b - c``` | ```['a', 'b', 'c']``` |
-```arr.toString();``` | ```a,b,c``` | ```['a', 'b', 'c']``` |
-```arr.forEach(function(el, id) { console.log(el, id); });``` | a 0 :arrow_heading_down: b 1 :arrow_heading_down: c 2 | ```['a', 'b', 'c']``` |
-```arr.map(function(x) { return x.toUpperCase(); });``` | **new array:** ```['A', 'B', 'C']``` | ```['a', 'b', 'c']``` |
-```arr.filter(char => char === 'a');``` | **new array:** ```['a']``` | ```['a', 'b', 'c']``` |
-*`1 instance:`* ```arr.slice(1, 2);``` | **new array:** ```['b']``` | ```['a', 'b', 'c']``` |
-*`2 instance:`* ```arr.slice(0);``` | **new array:** ```['a', 'b', 'c']``` | ```['a', 'b', 'c']``` |
-*`1 instance:`* ```arr.splice(2, 1);``` | **new array:** ```['c']``` | **```['a', 'b']```** |
-*`2 instance:`* ```arr.splice(1, 0, 'some');``` | **new array:** ```[]``` | **```['a', 'some', 'b']```** |
-*`3 instance:`* ```arr.splice(0, 3, 'ab', 'cd', 'ef', '...');``` | **new array:** ```['a', 'some', 'b']``` | **```['ab', 'cd', 'ef', '...']```** |
+Examples | Returns |
+------------ | ------------- |
+```obj.firstName;``` | ```John``` |
+```obj['firstName'];``` | ```John``` |
+```let prop = 'firstName'; obj[prop];``` | ```John``` |
+
 |  |  |  |
 
 *The initial array: ```arr = ['a', 'b']``` after was modified by applied methods, now looks like this: ```arr = ['ab', 'cd', 'ef', '...']```*
