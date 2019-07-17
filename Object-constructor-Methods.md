@@ -13,16 +13,6 @@ Method description | Returns | Changes the array | Does not change the array |
 [*push();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push) Add to the end of an Array | new **length** of the array | :heavy_check_mark: | :heavy_multiplication_x: |
 [*pop();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/pop) Remove from the end of an Array | that removed **element** | :heavy_check_mark: | :heavy_multiplication_x: |
 [*sort();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) Sorts the elements of an array. Converting the elements into strings, then comparing their sequences of UTF-16 code | sorted **array** |:heavy_check_mark: | :heavy_multiplication_x: |
-[*reverse();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reverse) Reverses an array | reversed **array** | :heavy_check_mark: | :heavy_multiplication_x: |
-[*indexOf();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf) Default finds the index of the first met search item | the first met **index**, or **-1** if it is not present | :heavy_multiplication_x: | :heavy_check_mark: |
-[*includes();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/includes) Determines whether an array includes a certain value | **true**, or **false** | :heavy_multiplication_x: | :heavy_check_mark: |
-[*join();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) Create a new string by concatenating all of the elements in an array with separator | new **string** with some separator | :heavy_multiplication_x: | :heavy_check_mark: |
-[*toString();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toString) Create a new string by concatenating all of the elements in an array by commas | new **string** with commas | :heavy_multiplication_x: | :heavy_check_mark: |
-[*forEach();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach) Loop over an Array and executes a provided function once for each array element | **function return** | could | could |
-[*map();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) Creates a new array. Loop over an Array and executes a provided function once for each array element | **new array** | :heavy_multiplication_x: | :heavy_check_mark: |
-[*filter();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) Creates a new array with all elements that **pass the test** implemented by the provided function | **new array** | :heavy_multiplication_x: | :heavy_check_mark: |
-[*slice();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice) Copy a portion(or all) of an array into a new array object selected from begin to end (end not included) | **new array** | :heavy_multiplication_x: | :heavy_check_mark: |
-[*splice();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice) Changes the contents of an array by **removing** or **replacing** existing elements and/or **adding** new elements | **changed array** and **new array** | :heavy_check_mark: | :heavy_multiplication_x: |
  |  |  |  |  | 
 ---
 ## :sparkles: Table with simple examples:
@@ -30,12 +20,85 @@ Method description | Returns | Changes the array | Does not change the array |
 
 Examples | Returns |
 ------------ | ------------- |
-```obj.firstName;``` | ```John``` |
-```obj['firstName'];``` | ```John``` |
-```let prop = 'firstName'; obj[prop];``` | ```John``` |
-
-|  |  |  |
-
-*The initial array: ```arr = ['a', 'b']``` after was modified by applied methods, now looks like this: ```arr = ['ab', 'cd', 'ef', '...']```*
+```Object.keys(obj);``` | ```[firstName, lastName, age]``` |
+```Object.values(obj);``` | ```[John, Doe, 20]``` |
+```Object.keys(obj).length;``` | ```3``` |
+```Object.getOwnPropertyNames(obj).length;``` | ```3``` |
+```Object.entries(obj);``` | ```[ [firstName, John], [lastName, Doe], [age, 20] ]``` |
+```Object.nnn(obj);``` | ```nnn``` |
+|  |  |
 
 ---
+## :sparkles: Pattern tasks:
+*For examles used this initial object:* ```let obj = {firstName: 'John', lastName: 'Doe', age: 20};```
+
+#### 1. Requirement: Return a specific value, for example:
+> John
+###### 1.1. Implementation:
+```javascript
+obj.firstName;
+```
+###### 1.2. Implementation:
+```javascript
+obj['firstName'];
+```
+###### 1.3. Implementation:
+```javascript
+let prop = 'firstName';
+obj[prop];
+```
+***
+#### 2. Requirement: Return few of values, for example:
+> Doe 
+
+> 20
+###### Implementation:
+```javascript
+let fewProp = ['lastName', 'age'];
+for (let prop of fewProp) {
+    obj[prop]; 
+}
+```
+***
+#### 3. Requirement: Return array of all kays/properties:
+> [ firstName, lastName, age ]
+###### Implementation:
+```javascript
+Object.keys(obj);
+```
+***
+#### 4. Requirement: Return array of all values:
+> [ John, Doe, 20 ]
+###### Implementation:
+```javascript
+Object.values(obj);
+```
+***
+#### 5. Requirement: Return object. All of pairs (_PROPERTY:VALUE_), like object:
+> { firstName: John, lastName: Doe, age: 20 }
+###### Implementation:
+```javascript
+obj;
+```
+***
+#### 6. Requirement: Return array. All of pairs (_PROPERTY:VALUE_), like array:
+> [ [firstName, John], [lastName, Doe], [age, 20] ]
+###### Implementation:
+```javascript
+Object.entries(obj);
+```
+***
+#### 7. Requirement: Return strings. All of pairs (_PROPERTY:VALUE_), like strings:
+> firstName: Peter
+
+> lastName: Pan
+
+> age: 20
+###### Implementation:
+```javascript
+let entries = Object.entries(person);
+for (let [key, value] of entries) {
+    console.log(`${key}: ${value}`);
+}
+```
+***
