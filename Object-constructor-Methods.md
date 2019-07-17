@@ -1,5 +1,5 @@
 ## _<p align=center>A simple description of the object methods</p>_
-_<p align=center>I hope it is useful to you as well!</p>_
+_<p align=center>**In progress...**</p>_
 
 
 ***
