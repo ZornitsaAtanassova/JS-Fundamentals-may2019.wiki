@@ -30,7 +30,14 @@ Examples | Returns |
 
 ---
 ## :sparkles: Pattern tasks:
-*For examles used this initial object:* ```let obj = {firstName: 'John', lastName: 'Doe', age: 20};```
+*For examles used this initial object:*
+```javascript
+                        let obj = {
+                            firstName: 'John',
+                            lastName: 'Doe',
+                            age: 20
+                        };
+```
 
 #### 1. Requirement: Return a specific value, for example:
 > John
