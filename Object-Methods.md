@@ -1,4 +1,4 @@
-## _<p align=center>A simple description of the object methods</p>_
+## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the object methods</p>_
 _<p align=center>**In progress...**</p>_
 
 
@@ -6,7 +6,7 @@ _<p align=center>**In progress...**</p>_
 
 ## :sparkles: Table of frequently used object methods:
 
-Method description | Returns | Changes the array | Does not change the array |
+Method description | Returns | Changes the ... | Does not change the ... |
 ------------ | ------------- |------------- | ------------- |
 [*unshift();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/unshift) Add to the front of an Array | new **length** of the array | :heavy_check_mark: | :heavy_multiplication_x: |
 [*shift();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/shift) Remove from the front of an Array | that removed **element** | :heavy_check_mark: | :heavy_multiplication_x: |
@@ -16,7 +16,7 @@ Method description | Returns | Changes the array | Does not change the array |
  |  |  |  |  | 
 ---
 ## :sparkles: Table with simple examples:
-*For examles used this initial object:* ```let obj = {firstName: 'John', lastName: 'Doe', age: 20};```
+*For examples, these initial object is used:* ```let obj = {firstName: 'John', lastName: 'Doe', age: 20};```
 
 Examples | Returns |
 ------------ | ------------- |
