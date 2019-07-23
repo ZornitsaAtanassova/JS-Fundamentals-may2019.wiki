@@ -1,4 +1,4 @@
-## _<p align=center>A simple description of the array methods</p>_
+## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the array methods</p>_
 _<p align=center>I hope it is useful to you as well!</p>_
 
 
@@ -26,7 +26,7 @@ Method description | Returns | Changes the array | Does not change the array |
  |  |  |  |  | 
 ---
 ## :sparkles: Table with simple examples:
-*For examles used this initial array:* ```let arr = ['a', 'b'];```
+*For examples, this initial array is used:* ```let arr = ['a', 'b'];```
 
 Examples | Returns | Original array |
 ------------ | ------------- |------------- |
