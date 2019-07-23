@@ -100,7 +100,7 @@ console.log(upperCase(strA));
 #### 2. Requirement: Find all occurrence substrings
 *For example substring 'the' from the string. Тhe return should be:*
 > The substring 'the' meets 7 times.
-##### Implementation: (_used method: indexOf()_)
+###### Implementation: (_used method: indexOf()_)
 ```javascript
 const strB = 'The indexOf() method returns the index within \
 the calling String object of the first occurrence of the specified value, \
@@ -122,7 +122,7 @@ console.log(`The substring 'the' meets ${howManyAsSubstr(strB, substrB)} times.)
 ***
 #### 3. Requirement: Find all occurrence words (substring surrounded by whitespaces)
 > The word ' the ' meets 6 times.
-##### Implementation: (_used method: split()_)
+###### Implementation: (_used method: split()_)
 ```javascript
 const strB = 'The indexOf() method returns the index within \
 the calling String object of the first occurrence of the specified value, \
