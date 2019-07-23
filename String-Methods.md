@@ -1,4 +1,4 @@
-## _<p align=center>A simple description of the string methods</p>_
+## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the string methods</p>_
 _<p align=center>**In progress...**</p>_
 
 
