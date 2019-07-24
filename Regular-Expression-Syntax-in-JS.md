@@ -1,4 +1,4 @@
-## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the Regular Expression syntax</p>_
+## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the [Regular Expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) syntax</p>_
 _<p align=center>**In progress...**</p>_
 ###### _<p align=center>**References:**</p>_
 ###### _<p align=center>1. [MDN Web Docs - Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions)</p>_
@@ -11,6 +11,7 @@ _<p align=center>**In progress...**</p>_
 
 
 ***
+Regular expressions are patterns used to match character combinations in strings. In JavaScript, regular expressions are also objects from JS Global Standard Built-in objects - RegExp. Regular expressions vary between programming languages. Of course, there’s a lot in common, but they are somewhat different in Perl, Ruby, PHP, etc.
 
 ## :sparkles: Modifiers (Flags):
 Regular expressions have six optional flags that affect the search.
