@@ -1,8 +1,9 @@
-## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the string methods</p>_
+## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the [RegExp](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) object methods</p>_
 _<p align=center>**In progress...**</p>_
 
 
 ***
+[*RegExp*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) is one of [JavaScript Standard Built-in objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects). It falls into the category "Text processing" along with object [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String). These objects represent strings and support manipulating them. Regular expressions are patterns used to match character combinations in strings.
 
 ## :sparkles: Table of all(2) methods used by RegExp object:
 
