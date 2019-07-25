@@ -30,12 +30,12 @@ Special characters | Meaning |
 `(...)` | **Bracket - Group.** Groups multiple tokens together and creates a capture group for extracting a substring or using a backreference |
 `\` | A **backslash** precedes a special character represent character class, like: w, W, d, D, s, S, b, B ... etc. Or represent the predefined characters like: \\, \| +, ., ?|
 `^` | **Anchor - Begining of string** or **Negation** if it is included in set brackets [ ] |
-`$` | **Anchor - End of string.** |
-`{1,3}` | **Quantifier.** |
-`*` | **Quantifier - star.** |
-`+` | **Quantifier - plus.** |
-`?` | **Quantifier - lazy.** |
-`\|` | **Quantifier - alternation.** |
+`$` | **Anchor - End of string** |
+`{1,3}` | **Quantifier** |
+`*` | **Quantifier - star** |
+`+` | **Quantifier - plus** |
+`?` | **Quantifier - lazy or optional** |
+`\|` | **Quantifier - alternation** |
 `.` |  |
 ---
 
@@ -127,8 +127,8 @@ Pattern | String | Output |
 ## :sparkles: Anchors
 Anchors are unique in that they match a position within a string (same index), not a character
 
-Syntax |Character class | Description |
------- | -------------- | ----------- |
+Syntax |Meaning | Description |
+------ | ------ | ----------- |
 `^` | beginning | Matches the **beginning** **of the string**, or the beginning **of a line** if the multiline flag (m) is enabled. This matches a position, not a character |
 `$` | end | Matches the **end** of the string, or the end of a line if the multiline flag (m) is enabled. This matches a position, not a character |
 `\b` | word boundary | Matches a word **boundary** position between a word character and non-word character or position (start/end of the string). See the word character class (w) for more info |
@@ -152,12 +152,31 @@ _`4 solve:`_ `/\w+$/gm` | she `sells`:arrow_heading_down:sea `shells` | `sellssh
 ---
 
 ## :sparkles: Quantifiers & Alternations
+Syntax |Meaning | Description |
+------ | ------ | ----------- |
+`+` | One or more | Matches 1 or more of the preceding token |
+`*` | Zero or more | Matches 0 or more of the preceding token |
+`?` | Zero or one | Matches 0 or 1 of the preceding token, effectively making it optional |
+`{3}` | Exactly 3 | Matches the specified quantity of the previous token. Matches exactly 3 |
+`{3,}` | 3 or more  | Matches the specified quantity of the previous token. Matches 3 or more |
+`{1,3}` | Between 1 and 3 | Matches the specified quantity of the previous token. Matches 1 to 3 |
+`*?` | Lazy |  |
+`*+` | Possessive |  |
+`\|` | Alternation | Acts like a boolean OR. Matches the expression before or after the \|. It can operate within a group, or on a whole expression. The patterns will be tested in order |
+
+#### :owl: Examples:
+Pattern | String | Output |
+------- | ------ | ------ |
+`/a+/g` | `a` `aa` `aaa` b`a`b b`aa`b | `aaaaaaaaa` |
+`/ba*/g` | a `ba` `baa` aaa `ba` `b` | `babaabab` |
+`/ba?/g` | `ba` `b` a | `bab` |
+`/a{3}/g` | a aa `aaa` `aaa`a | `aaaaaa` |
+`/a{3,}/g` | a aa aaa aaaa | `` |
+`/a{1,3}/g` | a aa aaa aaaa | `` |
+`/b(a\|e\|i)d/g` | `bad` bud bod `bed` `bid` | `badbedbid` |
 ---
 
-## :sparkles: Groups & References
----
-
-
+## :sparkles: Groups & References. Group constructs
 
 ***
 ## _<p align=center>:point_down: References:</p>_
