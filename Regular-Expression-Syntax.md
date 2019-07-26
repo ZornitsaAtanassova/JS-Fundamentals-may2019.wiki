@@ -3,7 +3,9 @@ _<p align=center>**In progress...**</p>_
 
 
 ***
-Regular expressions are patterns of character combinations, used in strings to match, change or replace substrings. In JavaScript, regular expressions are also objects from JS Global Standard Built-in objects - RegExp. Regular expressions vary between programming languages. Of course, there’s a lot in common, but they are somewhat different in Perl, Ruby, PHP, etc.
+Regular expressions are patterns of character combinations. They are most often used to **validate** input data strings or to **match**, **replace**, **extract** or **split** data from a text by pattern. In JavaScript, regular expressions are also objects from JS Global Standard Built-in objects - RegExp. Regular expressions vary between programming languages. Of course, there’s a lot in common, but they are somewhat different in Perl, Ruby, PHP, etc. For long and complex regular expressions, comments are recommended!
+
+There are 4 directions to learn regular expression syntax: Patterns(Модели), Modifiers(Флагове), Metacharacters(Метасимволи) and Quantifiers!
 
 ## :sparkles: Basic syntax:
 ### 1. Declaring:
@@ -28,8 +30,8 @@ Special characters | Meaning |
 ------------------------------- | ------- |
 `[...]` | **Bracket - Set and Range.** Several characters, character classes or character ranges inside square brackets […] mean to “search for any character among given” |
 `(...)` | **Bracket - Group.** Groups multiple tokens together and creates a capture group for extracting a substring or using a backreference |
-`\` | A **backslash** precedes a special character represent character class, like: w, W, d, D, s, S, b, B ... etc. Or represent the predefined characters like: \\, \| +, ., ?|
-`^` | **Anchor - Begining of string** or **Negation** if it is included in set brackets [ ] |
+`\` | A **backslash** precedes a special character represent character class, like: w, W, d, D, s, S, b, B ... etc. Or represent the predefined characters like: \\, /, \| +, ?|
+`^` | A **caret sign** is **Anchor - Begining of string** `/^.../`. Or **Negation** if it is included in set brackets `/[^...]/` |
 `$` | **Anchor - End of string** |
 `{1,3}` | **Quantifier** |
 `*` | **Quantifier - star** |
@@ -91,37 +93,88 @@ Is,Is
 ```
 ---
 
-## :sparkles: Character classes - Sets `/.../` `/[...]/`, Ranges `/[...-...]/` and Meta sequences `/\.../`
-Character classes match a character from a specific set. There are a number of predefined character classes and you can also define your own sets.
+## :sparkles: Character Classes and Predefined Classes
 
-Syntax |Set, Range or Meta sequence | Description |
+**Character Classes** match a character from a specific Sets `/.../` `/[...]/` or Ranges `/[...-...]/`.
+
+There are **Predefined Character Classes** and you can also define your own sets. Тhey represents the most common symbols in a string. Still called - Metacharacter `/\.../`.
+
+Търсенето се прави по кодовете на символите от кодовите таблици, като ASCII:
+![Image of pattern anatomy](https://github.com/ZornitsaAtanassova/JS-Fundamentals-may2019/blob/master/31.LAB_RegularExpression-17.07/ASCII.png)
+
+Syntax |Set, Range or Metacharacter | Description |
 ------ | -------------------------- | ----------- |
-[ABC] | character set | Match any character **in the set** |
-[^ABC] | negated set | Match any character that is **not in the set** |
-[A-C] | range | Matches a character having a character code **between** the two specified characters inclusive |
-[\w] | range of alpha-numerics | Matches any **word** character (**alphabetic, numeric & underscore**). Only matches **low-ASCII** characters. No accented, that means: non-roman, non-cyrillic or hieroglyphics characters. Equivalent to **[A-Za-z0-9_]** |
-[\W] | range of not alpha-numeric | Matches any character that is **not a word** character (alphabetic, numeric & underscore). Equivalent to **[^A-Za-z0-9_]** |
-[\d] | range of digits | Matches any **digit** character (0-9). Equivalent to **[0-9]** |
-[\D] | range of not digits | Matches any character that is **not a digit** character (0-9). Equivalent to **[^0-9]** |
-[\s] | range of whitespaces | Matches any **whitespace** character (spaces, tabs, line breaks :arrow_heading_down:) |
-[\S] | range of not whitespaces | Matches any character that is **not a whitespace** character (spaces, tabs, line breaks :arrow_heading_down:) |
-[.] | dot | Matches any character **except linebreaks :arrow_heading_down:**. Equivalent to **[^\n\r]** |
-[\s\S] | match any | A character set that can be used to match **any** character, including line breaks, without the "dotALL" flag (s). An alternative is **[^]**, but it is not supported in all browsers |
+------ | ------ | _Set - Последователност от символи:_ |
+ `ABC` | expression(израз) | Match any expression **in the set.** _Търся точно този израз!_ |
+`[ABC]` | character set | Match any character **in the set** . _Търся или `A` или `B` или `C`!_ |
+`[^ABC]` | negated set | Match any character that is **not in the set**. _Търся всеки отделен символ с изключение на изброените!_ |
+------ | ------ | _Range - Диапазон от символи:_ |
+`[A-C]` | range | Matches a character having a character code **between** the two specified characters inclusive. _Търся или `A` или `B` или `C`!_ |
+------ | ------ | _Range as Metacharacter - Шаблонен диапазон:_ |
+`\w` | range of alpha-numerics | Matches any **word** character (**alphabetic, numeric & underscore**). Only matches **low-ASCII** characters. No accented, that means: non-roman, non-cyrillic or hieroglyphics characters. Equivalent to **[A-Za-z0-9_]**. _Търся от `A` до `B` и от `a` до `z` и от `0` до `9`, включително `_`!_ |
+`\W` | range of not alpha-numeric | Matches any character that is **not a word** character (**white-spaces, non-roman, non-cyrillic, hieroglyphics, special symbols**, etc.). Equivalent to **[^A-Za-z0-9_]**. _Търся или ` ` или ` ____ ` или :arrow_heading_down: или `Ю`... или `â`... или `字`... или `@` `#` `&` `^` `+`...!_ |
+`\d` | range of decimal digits | Matches any **digit** character (0-9). Equivalent to **[0-9]**. _Търся от `0` до `9`!_ |
+`\D` | range of not digits | Matches any character that is **not a digit** character (0-9). Equivalent to **[^0-9]**. _Търся ВСИЧКО без от `0` до `9`!_ |
+`\s` | range of white-spaces | Matches any **white-space** character (**spaces, tabs, line breaks** :arrow_heading_down:). _Търся или ` ` или ` ____ ` или :arrow_heading_down:!_ |
+`\S` | range of not white-spaces | Matches any character that is **not a white-space** character (alphabetic, numeric, special symbols, non-roman, non-cyrillic, hieroglyphics, etc.). _Търся ВСИЧКО без ` `, ` ____ `, :arrow_heading_down:!_ |
+`[.]` | expect :arrow_heading_down: | Matches any character **except linebreaks :arrow_heading_down:**. Equivalent to **[^\n\r]**. _Търся ВСИЧКО без :arrow_heading_down:!_ |
+`[\s\S]` | ??? | ??? |
 
 #### :owl: Examples:
-Pattern | String | Output |
-------- | ------ | ------ |
-`[aeiou]` | gl`i`b j`o`cks v`e`x dw`a`rv`e`s! | `ioeae` |
-`[^aeiou]` | `gl`i`b j`o`cks v`e`x dw`a`rv`e`s!` | `glb jcks vx dwrvs!` |
-`[g-sA-Z]` | ab`C`def`ghijklmnopqrs`tuvw`X`yz | `CghijklmnopqrsX` |
-`[\w]` | `mon`, `fr`è`re_`Учим`_`Î`nv`ăţă`m_`大字 | `monfrre__nvm_` |
-`[\W]` | mon`, `fr`è`re_`Учим`_`Î`nv`ăţă`m_`大字` | `, èУчимÎăţă大字` |
-`[\d]` | +`1`-(`444`)-`555`-`1234` | `14445551234` |
-`[\D]` | `+`1`-(`444`)-`555`-`1234 | `+-()--` |
-`[\s]` | glib` `jocks:arrow_heading_down:vex` `dwarves! | ` `:arrow_heading_down:` ` |
-`[\S]` | `glib` `jocks` `vex` `dwarves!` | `glibjocksvexdwarves!` |
-`[.]` | `glib jocks`:arrow_heading_down:`vex dwarves!` | `glib jocks vex dwarves!` |
-`[\s\S]` | `glib jocks vex dwarves!` | `glib jocks vex dwarves!` |
+Pattern | String | Output | Matches |
+------- | ------ | ------ | ------- |
+`/aeiou/g` | glib jocks vex dwarves `aeiou`! | `aeiou` | 1 |
+------- | ------ | ------ | --- |
+`/[aeiou]/g` | gl`i`b j`o`cks v`e`x dw`a`rv`e`s! | ioeae | 5 |
+`/[^aeiou]/g` | `gl`i`b j`o`cks v`e`x dw`a`rv`e`s!` | glb jcks vx dwrvs! | 18 |
+`/[g-sA-Z]/g` | ab`C`def`ghijklmnopqrs`tuvw`X`yz | CghijklmnopqrsX | 15 |
+`/[\w]/g` | `mon`, `fr`è`re_`Учим`_`Î`nv`ăţă`m_`大字 | monfrre__nvm_ | 13 |
+`/[\W]/g` | mon`, `fr`è`re_`Учим`_`Î`nv`ăţă`m_`大字` | , èУчимÎăţă大字 | 13 |
+`/[\d]/g` | +`1`-(`444`)-`555`-`1234` | 14445551234 | 11 |
+`/[\D]/g` | `+`1`-(`444`)-`555`-`1234 | +-()-- | 6 |
+`/[\s]/g` | glib` `jocks:arrow_heading_down:vex` `dwarves! | ` `:arrow_heading_down:` ` | 3 |
+`/[\S]/g` | `glib` `jocks`:arrow_heading_down:`vex` `dwarves!` | glibjocksvexdwarves! | 20 |
+`/[.]/g` | `glib jocks`:arrow_heading_down:`vex dwarves!` | glib jocks vex dwarves! | 23 |
+`/[\s\S]/g` | glib` j`ocks:arrow_heading_down:`v`ex` d`warves! | ` j`:arrow_heading_down:`v d` | 3 |
+
+:bangbang: All solves, exclude the first, return multiple characters. The first returns words! To returns words and the other pattern, have to use :sparkles:**Quantifiers**!
+
+---
+
+## :sparkles: Quantifiers & Alternations
+Syntax |Meaning | Description |
+------ | ------ | ----------- |
+`+` | One or more | Matches the previous element 1 or more times. _Търся едно или последователност от много!_ |
+`*` | Zero or more | Matches the previous element 0 or more times |
+`?` | Zero or one | Matches the previous element 0 or 1 time |
+`{3}` | Exactly 3 | Matches the previous element exactly 3 times. _Търся всички последователности от 3 пъти от нещото: `ааа`!_ |
+`{3,}` | 3 or more  | Matches the specified quantity of the previous token. Matches 3 or more. _Търся всички последователности от минимум 3 пъти от нещото: `ааа` или `aaaa` или `aaaaa` и т.н!_ |
+`{1,3}` | Between 1 and 3 | Matches the specified quantity of the previous token. Matches 1 to 3. _Търся всички последователности между 1 и 3 пъти от нещото: `а` или `aa` или `aaa`!_ |
+`*?` | Lazy |  |
+`*+` | Possessive |  |
+`\|` | Alternation | Acts like a boolean **OR**. Matches the expression before or after the \|. It can operate within a group, or on a whole expression. The patterns will be tested in order |
+
+#### :owl: Examples:
+Pattern | String | Output | Matches |
+------- | ------ | ------ | ------- |
+`/a+/g` | `a` `aa` `aaa` b`a`b b`aa`b | `a` `aa` `aaa` `a` `aa` | 5 |
+`/[\w]+/g` | `mon`, `fr`è`re_`Учим`_`Î`nv`ăţă`m_`大字 | `mon` `fr` `re_` `_` `nv` `m_` | 6 |
+`/[\d]+/g` | +`359888880011`+abc+4 | `359888880011` | 1 |
+`/\+[\d]+/g` | `+359888880011`+abc`+4` | `+359888880011` `+4` | 2 |
+`/\w+@\w+.\w+/g` | invalid*`name@email.bg` | `name@email.bg` | 1 |
+---- | -------- | ------- | --- |
+`/ba*/g` | a `ba` `baa` aaa `ba` `b` | `ba` `baa` `ba` `b` | 4 |
+`/\+[\d]*/g` | `+359888880011` `+`abc`+4` | `+359888880011` `+` `+4` | 3 |
+---- | -------- | ------- | --- |
+`/ba?/g` | `ba` `b` a | `ba` `b` | 2 |
+---- | -------- | ------- | --- |
+`/a{3}/g` | a aa `aaa` `aaa`a | `aaa` `aaa` | 2 |
+`/\d{2}-\w{3}-\d{4}/g` | `30-Dec-1994` | `30-Dec-1994` | 1 |
+---- | -------- | ------- | --- |
+`/a{3,}/g` | a aa aaa aaaa | `` |  |
+`/a{1,3}/g` | a aa aaa aaaa | `` |  |
+`/\d{1,2}-\w{3,4}-\d{4}/g` | `9-July-1994` | `9-July-1994` | 1 |
+`/b(a\|e\|i)d/g` | `bad` bud bod `bed` `bid` | `badbedbid` | 3 |
 ---
 
 ## :sparkles: Anchors
@@ -135,48 +188,36 @@ Syntax |Meaning | Description |
 `\B` | not word boundary | Matches **any** position that **is not a word boundary**. This matches a position, not a character |
 
 #### :owl: Examples:
-Pattern | String | Output |
-------- | ------ | ------ |
-_`1 solve:`_ `/^\w/` | `s`he sells sea shells | `s` |
-_`2 solve:`_ `/^[a-z]+/` | `she` sells sea shells | `she` |
-_`3 solve:`_ `/^\w+/` | `she` sells sea shells | `she` |
-_`4 solve:`_ `/^\w+/gm` | `she` sells:arrow_heading_down:`sea` shells | `shesee` |
-| ----------------- | ----------------- |----------- |
-_`1 solve:`_ `/\w$/` | she sells sea shell`s` | `s` |
-_`2 solve:`_ `/[a-z]+$/` | she sells sea `shells` | `shells` |
-_`3 solve:`_ `/\w+$/` | she sells sea `shells` | `shells` |
-_`4 solve:`_ `/\w+$/gm` | she `sells`:arrow_heading_down:sea `shells` | `sellsshells` |
-| ----------------- | ----------------- |----------- |
-`/ls\b/` | she sel`ls` sea shel`ls` | `lsls` |
-`/s\B/` | `sss`he `s`ells `s`ea `s`hells | `ssssss` |
----
-
-## :sparkles: Quantifiers & Alternations
-Syntax |Meaning | Description |
------- | ------ | ----------- |
-`+` | One or more | Matches 1 or more of the preceding token |
-`*` | Zero or more | Matches 0 or more of the preceding token |
-`?` | Zero or one | Matches 0 or 1 of the preceding token, effectively making it optional |
-`{3}` | Exactly 3 | Matches the specified quantity of the previous token. Matches exactly 3 |
-`{3,}` | 3 or more  | Matches the specified quantity of the previous token. Matches 3 or more |
-`{1,3}` | Between 1 and 3 | Matches the specified quantity of the previous token. Matches 1 to 3 |
-`*?` | Lazy |  |
-`*+` | Possessive |  |
-`\|` | Alternation | Acts like a boolean OR. Matches the expression before or after the \|. It can operate within a group, or on a whole expression. The patterns will be tested in order |
-
-#### :owl: Examples:
-Pattern | String | Output |
-------- | ------ | ------ |
-`/a+/g` | `a` `aa` `aaa` b`a`b b`aa`b | `aaaaaaaaa` |
-`/ba*/g` | a `ba` `baa` aaa `ba` `b` | `babaabab` |
-`/ba?/g` | `ba` `b` a | `bab` |
-`/a{3}/g` | a aa `aaa` `aaa`a | `aaaaaa` |
-`/a{3,}/g` | a aa aaa aaaa | `` |
-`/a{1,3}/g` | a aa aaa aaaa | `` |
-`/b(a\|e\|i)d/g` | `bad` bud bod `bed` `bid` | `badbedbid` |
+Pattern | String | Output | Matches |
+------- | ------ | ------ | ------ |
+`/^\w/` | `s`he sells sea shells | `s` | 1 |
+`/^[a-z]+/` | `she` sells sea shells | `she` | 1 |
+`/^\w+/` | `she` sells sea shells | `she` | 1 |
+`/^\w+/gm` | `she` sells:arrow_heading_down:`sea` shells | `she` `see` | 2 |
+`/^\w+@\w+.\w+/g` | invalid*name@email.bg |  | 0 |
+| ----------------- | ----------------- |----------- | --- |
+`/\w$/` | she sells sea shell`s` | `s` | 1 |
+`/[a-z]+$/` | she sells sea `shells` | `shells` | 1 |
+`/\w+$/` | she sells sea `shells` | `shells` | 1 |
+`/\w+$/gm` | she `sells`:arrow_heading_down:sea `shells` | `sells` `shells` | 2 |
+| ----------------- | ----------------- |----------- | --- |
+`/ls\b/` | she sel`ls` sea shel`ls` | `ls` `ls` | 2 |
+`/s\B/` | `sss`he `s`ells `s`ea `s`hells | `sss` `s` `s` `s` | 4 |
 ---
 
 ## :sparkles: Groups & References. Group constructs
+Used groups to extract 
+
+Syntax |Meaning | Description |
+------ | ------ | ----------- |
+`(subexpression)` | numbered capturing group | Backreferences. Captures the matched subexpression as numbered group |
+`(?: subexpression)` | non-capturing group | Defines non-capturing group |
+`(?<name> subexpression)` | named capturing | Defines a named capturing group |
+
+#### :owl: Examples:
+Pattern | String | Output | Matches |
+------- | ------ | ------ | ------- |
+`/(<(\w+).*>(.*)<\/\2>)/g` | `<a href="...">a@4 1&</a>` | `<a href="...">a@4 1&</a>` | 1 |
 
 ***
 ## _<p align=center>:point_down: References:</p>_
