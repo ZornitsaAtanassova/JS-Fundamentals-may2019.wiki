@@ -11,7 +11,7 @@ Method description | Returns |
 [*charAt(index);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/charAt) Returns single character from UTF-16 | a new string of single character |
 [*charCodeAt(index);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/charCodeAt) Returns UTF-16 code representing the character at the given index | an integer: UTF-16 code between 0 and 65535 |
 [*codePointAt(index);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/codePointAt) Returns Unicode code point value at the given index | an integer: Unicode code |
-[*fromCharCode(UTF-16 code, -//-//-);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/fromCharCode) Returns a string created from the specified sequence of UTF-16 code units | a new string of characters|
+[*fromCharCode(UTF-16 code, -//-//-);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/fromCharCode) The static **String.fromCharCode() method returns a string created from the specified sequence of UTF-16 code units | a new string of characters|
 [*concat(variable, 'some string', variable, ...);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/concat) Concatenates the string arguments | a new string |
 [*indexOf('substring', fromIndex);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/indexOf) Finds the index of the **first** occurrence of the specified value, starting the search at _fromIndex_ | an integer: **index** of the first met, or **-1** if it is not found |
 [*lastIndexOf('substring');*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/lastIndexOf) Finds the index of the **last** occurrence of the specified value | **index** of the last met, or **-1** if it is not found |
@@ -45,8 +45,8 @@ Examples | Returns |
 ------------ | ------------- |
 ```strA.charAt(strA.length - 1);``` | ```!``` |
 ```strA.charCodeAt(strA.length - 1);``` | ```33``` |
-```strB.codePointAt(strA.length / 2);``` | ```9733``` |
-```strB.fromCharCode(189, 43, 190, 61);``` | ```½+¾=``` |
+```strB.codePointAt(strB.length / 2);``` | ```9733``` |
+```String.fromCharCode(189, 43, 190, 61);``` | ```½+¾=``` |
 ```strA.concat(' (', strE, ')');``` | ```Hello, World! (010)``` |
 ```strA.indexOf('llo', 0);``` | ```2``` |
 ```strA.lastIndexOf('l');``` | ```10``` |
