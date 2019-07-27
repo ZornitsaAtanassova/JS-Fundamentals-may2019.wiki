@@ -9,63 +9,32 @@ _<p align=center>**In progress...**</p>_
 
 Method description | Returns |
 ------------ | ------------- |
-[*charAt(index);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/charAt) Returns single character from UTF-16 | a new string of single character |
-[*exec();*]() ... | ... |
-[*test();*]() ... | ... |
- |  |  |  |  | 
+[*test(string);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test) ... | **true** or **false** |
+[*exec(string);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) ... | an **array** of ...  or **null** |
 ---
+
 ## :sparkles: Table of methods used by String object above RegExp:
 
 Method description | Returns |
 ------------ | ------------- |
-[*match();*]() ... | ... |
-[*matchAll();*]() ... | ... |
-[*replace();*]() ... | ... |
-[*search();*]() ... | ... |
-[*split();*]() ... | ... |
- |  |  |  |  | 
+[*match(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match) ... | ... |
+[*split(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split) ... | ... |
+[*replace(pattern, substring);*]() ... | ... |
+[*search(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/search) ... | ... |
+[*matchAll(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll) ... | ... |
 ---
+
 ## :sparkles: Table with simple examples:
-*For examples, these initial strings are used:* 
+*For examples, this initial string is used:* 
 ```javascript
 let strA = 'Hello, World!';
-let strB = 'kicegi★cIceeb';
-let strC = ' Surrounded by whitesp ';
-let strD = 'When .... ?';
-let strE = '010';
 ```
 
 Examples | Returns |
 ------------ | ------------- |
 ```strA.charAt(strA.length - 1);``` | ```!``` |
-```strA.charCodeAt(strA.length - 1);``` | ```33``` |
-```strB.codePointAt(strA.length / 2);``` | ```9733``` |
-```strB.fromCharCode(189, 43, 190, 61);``` | ```½+¾=``` |
-```strA.concat(' (', strE, ')');``` | ```Hello, World! (010)``` |
-```strA.indexOf('llo', 0);``` | ```2``` |
-```strA.lastIndexOf('l');``` | ```10``` |
-```strA.substr(7, 5);``` | ```World``` |
-```strA.substring(7, 12);``` | ```World``` |
-*`1 instance:`* ```strA.slice(7);``` | ```World!``` |
-*`2 instance:`* ```strA.slice(7, 12);``` | ```World``` |
-*`3 instance:`* ```strA.slice(-6);``` | ```World!``` |
-*`4 instance:`* ```strA.slice(-6, -1);``` | ```World``` |
-*`1 instance:`* ```strB.replace('ice', '');``` | ```kgi★cIceeb``` |
-*`2 instance:`* ```strB.replace(/ice/gi, '');``` | ```kgi★ceb``` |
-*`1 instance:`* ```strA.split('o, W');``` | ```[ 'Hell', 'orld!' ]``` |
-*`2 instance:`* ```strA.split();``` | ```[ 'Hello, World!' ]``` |
-```strA.includes('! ');``` | ```false``` |
-```strA.repeate('!', strC.length);``` | ```Hello, World!!!!!!!!!!!!!!``` |
-```strC.trim();``` | ```'Surrounded by whitesp'``` |
-```strC.trimStart();``` | ```'Surrounded by whitesp '``` |
-```strC.trimEnd();``` | ```' Surrounded by whitesp'``` |
-```strD.starstWith('W', 4);``` | ```false``` |
-```strD.endWith('?');``` | ```true``` |
-```strE.padStart(8, '0');``` | ```00000010``` |
-```strE.padEnd(10, '*');``` | ```010*******``` |
-|  |  |
-
 ---
+
 ## :sparkles: Pattern tasks:
 *Each task manipulates a different string*
 
