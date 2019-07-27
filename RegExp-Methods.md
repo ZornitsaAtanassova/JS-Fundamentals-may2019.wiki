@@ -8,34 +8,44 @@ _<p align=center>**In progress...**</p>_
 ## :sparkles: Table of all(2) methods used by RegExp object:
 
 Method description | Returns |
------------- | ------------- |
+------------------ | ------- |
 [*test(string);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test) ... | **true** or **false** |
 [*exec(string);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) ... | an **array** of ...  or **null** |
----
 
-## :sparkles: Table of methods used by String object above RegExp:
-
-Method description | Returns |
------------- | ------------- |
-[*match(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match) ... | ... |
-[*split(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split) ... | ... |
-[*replace(pattern, substring);*]() ... | ... |
-[*search(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/search) ... | ... |
-[*matchAll(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll) ... | ... |
----
-
-## :sparkles: Table with simple examples:
+### :owl: : Table with simple examples:
 *For examples, this initial string is used:* 
 ```javascript
 let strA = 'Hello, World!';
 ```
 
 Examples | Returns |
------------- | ------------- |
+-------- | ------- |
 ```strA.charAt(strA.length - 1);``` | ```!``` |
 ---
 
-## :sparkles: Pattern tasks:
+## :sparkles: Table of methods used by String object above RegExp:
+
+Method description | Returns |
+------------------ | ------- |
+[*match(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match) ... | ... |
+[*split(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split) ... | ... |
+[*replace(pattern, substring);*]() ... | ... |
+[*search(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/search) ... | ... |
+[*matchAll(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll) ... | ... |
+
+
+### :owl: : Table with simple examples:
+*For examples, this initial string is used:* 
+```javascript
+let strA = 'Hello, World!';
+```
+
+Examples | Returns |
+-------- | ------- |
+```strA.charAt(strA.length - 1);``` | ```!``` |
+---
+
+## :sparkles: :owl: Pattern tasks:
 *Each task manipulates a different string*
 
 #### 1. Requirement: Return only upper cases
