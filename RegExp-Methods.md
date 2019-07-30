@@ -10,158 +10,75 @@ _<p align=center>**In progress...**</p>_
 Method description | Returns |
 ------------------ | ------- |
 [*test(string);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test) ... | **true** or **false** |
-[*exec(string);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) ... | an **array** of ...  or **null** |
+[*exec(string);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) ... | For every single match - individual **array** with strings of: _['the match', 'groups', 'index', 'initial string']_  or **null** |
 
-### :owl: : Table with simple examples:
+### :owl: : Simple examples:
 *For examples, this initial string is used:* 
 ```javascript
-let strA = 'Hello, World!';
+             let order = '%George%<Croissant>|2|10.3$';
 ```
 
-Examples | Returns |
--------- | ------- |
-```strA.charAt(strA.length - 1);``` | ```!``` |
+#### 1. Used method _exec()_: Return from order customer, product, count and price
+> George
+
+> Croissant
+
+> 2
+
+> 10.3
+
+> ```javascript
+> [ '%George%<Croissant>|2|10.3$',
+>   'George',
+>   'Croissant',
+>   '2',
+>   '10.3',
+>   index: 0,
+>   input: '%George%<Croissant>|2|10.3$' ]
+> ```
+###### Implementation:
+```javascript
+let pattern = /%([A-Z][a-z]+)%<(\w+)>\|(\d+)\|(\d+[.]?\d+)\$/g;
+
+let match = pattern.exec(order);
+
+console.log(`${match[1]}\n${match[2]}\n${match[3]}\n${match[4]}\n`);
+console.log(match);
+```
 ---
 
 ## :sparkles: Table of methods used by String object above RegExp:
 
 Method description | Returns |
 ------------------ | ------- |
-[*match(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match) ... | ... |
+[*match(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match) ... | an **array** of strings with the all matches or **null** |
 [*split(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split) ... | ... |
 [*replace(pattern, substring);*]() ... | ... |
 [*search(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/search) ... | ... |
-[*matchAll(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll) ... | ... |
+[*matchAll(pattern);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll) Don't work in SoftUni Judge! | ... |
 
 
 ### :owl: : Table with simple examples:
-*For examples, this initial string is used:* 
+*For examples, these initial string and patterns are used:* 
 ```javascript
-let strA = 'Hello, World!';
+let str = '%George%<Croissant>|2|10.3$';
+let patternA = /[A-Z][a-z]+|[\d\.]+/g;
 ```
 
 Examples | Returns |
 -------- | ------- |
-```strA.charAt(strA.length - 1);``` | ```!``` |
+```str.match(patternA);``` | ```['George', 'Croissant', '2', '10.3']``` |
 ---
 
 ## :sparkles: :owl: Pattern tasks:
-*Each task manipulates a different string*
+*Each task manipulates a different string with different pattern*
 
-#### 1. Requirement: Return only upper cases
-> H W I J S D
+#### 1. Requirement: Return ...
+> ...
 ###### Implementation:
-```javascript
-const strA = 'Hello, World! I\'m a JavaScript Developer.';
-
-function upperCase(str) {
-    let uppers = '';
-    for (let i = 0; i < str.length; i++) {
-        let charCode = str.charCodeAt(i);
-    
-        if (charCode >= 65 && charCode <= 90) {
-            uppers += `${str[i]} `;
-        } else {
-            str[i];   // Everything else!
-        }
-    }
-    return uppers;
-}
-console.log(upperCase(strA));
-```
-***
-#### 2. Requirement: Find all occurrence substrings
-*For example substring 'the' from the string. Тhe return should be:*
-> The substring 'the' meets 7 times.
-###### Implementation: (_used method: indexOf()_)
-```javascript
-const strB = 'The indexOf() method returns the index within \
-the calling String object of the first occurrence of the specified value, \
-starting the search at fromIndex. For example, there is ...';
-const substrB = 'the';
-
-function howManyAsSubstr(strB, substrB) {
-    let counter = 0;
-    let fromIndex = 0;
-
-    while (strB.indexOf(substrB, fromIndex) !== -1) {
-        fromIndex = strB.indexOf(substrB, fromIndex) + 1;
-        counter++;
-    }
-    return counter;
-}
-console.log(`The substring 'the' meets ${howManyAsSubstr(strB, substrB)} times.);
-```
-***
-#### 3. Requirement: Find all occurrence words (substring surrounded by whitespaces)
-> The word ' the ' meets 6 times.
-###### Implementation: (_used method: split()_)
-```javascript
-const strB = 'The indexOf() method returns the index within \
-the calling String object of the first occurrence of the specified value, \
-starting the search at fromIndex. For example, there is ...';
-const substrB = 'the';
-
-function howManyAsWord(strB, substrB) {
-    let counter = 0;
-    let wordsArr = str.split(' ');
-
-    for (let word of wordsArr) {
-        if (word === substrB) {
-            counter++;
-        }
-    }
-    return counter;
-}
-console.log(`The substring 'the' meets ${howManyAsWord(strB, substrB)} times.`);
-```
-***
-#### 4. Requirement: Remove all occurrence substrings 
-*For example remove substring 'ice' from string 'kicegicIceeb'. Тhe rest should be:*
-> kgb
-###### Implementation:
-```javascript
-const strB = 'kicegicIceeb';
-const substrB = 'ice';
-
-function removeAllOccurrence(substr, str) {
-    let old;
-    while (old !== str) {
-        old = str;
-        str = str.replace(substr, '');
-    }
-    return str;
-}
-console.log(removeAllOccurrence(substrB, strB));
-```
-***
-#### 5. Requirement: Replace some substring with repetitive character:
-> This code is so s*** F*!!! H*** can freeze over.
-###### 5.1. Implementation: (_used methods: padStart() or padEnd()_)
 ```javascript
 ...
 ```
-###### 5.2. Implementation: (_used methods: replace() and repeate()_)
-```javascript
-let strC = 'This code is so shit FK!!! Hell can freeze over.';
-let censor = ['shit', 'Hell', 'FK'];
-
-function censorWords(str, censor) {
-    censor.forEach(item => {
-        const index = str.indexOf(item);
-
-        if (index !== -1) {
-            const censoredLen = 1;
-            const firstChars = item.substr(0, censoredLen);
-            const hiddenChars = '*'.repeat(item.length - censoredLen);
-
-            str = str.replace(item, firstChars + hiddenChars);
-        }
-    });
-    return str;
-}
-console.log(censorWords(strC, censorList));
-```
 ***
-#### 6. Requirement: ... 
+#### 2. Requirement: ... 
 ***
