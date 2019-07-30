@@ -118,7 +118,8 @@ Syntax |Set, Range or Metacharacter | Description |
 `\s` | range of white-spaces | Matches any **white-space** character (**spaces, tabs, line breaks** :arrow_heading_down:). _Търся или ` ` или ` ____ ` или :arrow_heading_down:!_ |
 `\S` | range of not white-spaces | Matches any character that is **not a white-space** character (alphabetic, numeric, special symbols, non-roman, non-cyrillic, hieroglyphics, etc.). _Търся ВСИЧКО без ` `, ` ____ `, :arrow_heading_down:!_ |
 `[.]` | expect :arrow_heading_down: | Matches any character **except linebreaks :arrow_heading_down:**. Equivalent to **[^\n\r]**. _Търся ВСИЧКО без :arrow_heading_down:!_ |
-`[\s\S]` | ??? | ??? |
+`[\w\W]` | any | _Търся абсолютно ВСИЧКО!_ |
+`[\s\S]` | any | _Търся абсолютно ВСИЧКО!_ |
 
 #### :owl: Examples:
 Pattern | String | Output | Matches |
@@ -144,13 +145,13 @@ Pattern | String | Output | Matches |
 ## :sparkles: Quantifiers & Alternations
 Syntax |Meaning | Description |
 ------ | ------ | ----------- |
-`+` | One or more | Matches the previous element 1 or more times. _Търся едно или последователност от много!_ |
-`*` | Zero or more | Matches the previous element 0 or more times |
-`?` | Zero or one | Matches the previous element 0 or 1 time |
+`+` | One or more | Matches the previous element 1 or more times. _Търся 1 или последователност от много!_ |
+`*` | Zero or more | Matches the previous element 0 or more times. _Търся 0 или последователност от много!_ |
+`?` | Zero or one | Matches the previous element 0 or 1 time. _Търся 0 или точно 1!_ |
 `{3}` | Exactly 3 | Matches the previous element exactly 3 times. _Търся всички последователности от 3 пъти от нещото: `ааа`!_ |
 `{3,}` | 3 or more  | Matches the specified quantity of the previous token. Matches 3 or more. _Търся всички последователности от минимум 3 пъти от нещото: `ааа` или `aaaa` или `aaaaa` и т.н!_ |
 `{1,3}` | Between 1 and 3 | Matches the specified quantity of the previous token. Matches 1 to 3. _Търся всички последователности между 1 и 3 пъти от нещото: `а` или `aa` или `aaa`!_ |
-`*?` | Lazy |  |
+`*?` | Lazy | _Търся 0 или възможно най-малко!_ |
 `*+` | Possessive |  |
 `\|` | Alternation | Acts like a boolean **OR**. Matches the expression before or after the \|. It can operate within a group, or on a whole expression. The patterns will be tested in order |
 
@@ -171,10 +172,11 @@ Pattern | String | Output | Matches |
 `/a{3}/g` | a aa `aaa` `aaa`a | `aaa` `aaa` | 2 |
 `/\d{2}-\w{3}-\d{4}/g` | `30-Dec-1994` | `30-Dec-1994` | 1 |
 ---- | -------- | ------- | --- |
-`/a{3,}/g` | a aa aaa aaaa | `` |  |
-`/a{1,3}/g` | a aa aaa aaaa | `` |  |
+`/a{3,}/g` | a aa `aaa` `aaaa` | `aaa` `aaaa` | 2 |
+`/a{1,3}/g` | a aa aaa aaaa | `a` `aa` `aaa` `aaa` `a` | 5 |
 `/\d{1,2}-\w{3,4}-\d{4}/g` | `9-July-1994` | `9-July-1994` | 1 |
-`/b(a\|e\|i)d/g` | `bad` bud bod `bed` `bid` | `badbedbid` | 3 |
+`/([^\#]*?)(\d+$)/g` | 9-July-1994 | `9-July-` `1994` | 2 |
+`/b(a\|e\|i)d/g` | `bad` bud bod `bed` `bid` | `bad` `a` `bed` `e` `bid` `i` | 6 |
 ---
 
 ## :sparkles: Anchors
