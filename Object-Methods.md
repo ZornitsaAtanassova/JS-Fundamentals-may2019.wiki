@@ -8,35 +8,41 @@ _<p align=center>**In progress...**</p>_
 
 Method description | Returns | Changes the ... | Does not change the ... |
 ------------ | ------------- |------------- | ------------- |
-[*unshift();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/unshift) Add to the front of an Array | new **length** of the array | :heavy_check_mark: | :heavy_multiplication_x: |
-[*shift();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/shift) Remove from the front of an Array | that removed **element** | :heavy_check_mark: | :heavy_multiplication_x: |
-[*push();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push) Add to the end of an Array | new **length** of the array | :heavy_check_mark: | :heavy_multiplication_x: |
-[*pop();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/pop) Remove from the end of an Array | that removed **element** | :heavy_check_mark: | :heavy_multiplication_x: |
-[*sort();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) Sorts the elements of an array. Converting the elements into strings, then comparing their sequences of UTF-16 code | sorted **array** |:heavy_check_mark: | :heavy_multiplication_x: |
- |  |  |  |  | 
----
-## :sparkles: Table with simple examples:
-*For examples, these initial object is used:* ```let obj = {firstName: 'John', lastName: 'Doe', age: 20};```
+[*keys();*]() ...Add to the front of an Array | new **length** of the array | :heavy_check_mark: | :heavy_multiplication_x: |
+[*getOwnPropertyNames();*]() |  |  |  |  |
+[*values();*]() |  |  |  |  |
+[*entries();*]() |  |  |  |  | 
+
+## :owl: Table with simple examples:
+*For examples, these initial object is used:* 
+```javascript
+                    let obj = {
+                            firstName: 'John',
+                            lastName: 'Doe',
+                            age: 20
+                    };
+```
 
 Examples | Returns |
 ------------ | ------------- |
 ```Object.keys(obj);``` | ```[firstName, lastName, age]``` |
-```Object.values(obj);``` | ```[John, Doe, 20]``` |
 ```Object.keys(obj).length;``` | ```3``` |
 ```Object.getOwnPropertyNames(obj).length;``` | ```3``` |
+```Object.values(obj);``` | ```[John, Doe, 20]``` |
 ```Object.entries(obj);``` | ```[ [firstName, John], [lastName, Doe], [age, 20] ]``` |
 ```Object.nnn(obj);``` | ```nnn``` |
 |  |  |
 
 ---
-## :sparkles: Pattern tasks:
-*For examles used this initial object:*
+
+## :owl: Pattern tasks:
+*For examples used this initial object:*
 ```javascript
-                        let obj = {
+                    let obj = {
                             firstName: 'John',
                             lastName: 'Doe',
                             age: 20
-                        };
+                    };
 ```
 
 #### 1. Requirement: Return a specific value, for example:
@@ -55,6 +61,7 @@ let prop = 'firstName';
 obj[prop];
 ```
 ***
+
 #### 2. Requirement: Return few of values, for example:
 > Doe 
 
