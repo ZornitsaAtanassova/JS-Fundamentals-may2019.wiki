@@ -26,20 +26,41 @@ Method description | Returns |
 ```
 
 Examples | Returns |
------------- | ------------- |
+-------- | ------- |
 ```Object.keys(obj);``` | ```['firstName', 'lastName', 'age']``` |
 ```Object.keys(obj).length;``` | ```3``` |
 ```Object.getOwnPropertyNames(obj).length;``` | ```3``` |
 --------------------- | ------
 ```Object.values(obj);``` | ```['John', 'Doe', 20]``` |
 ```Object.entries(obj);``` | ```[ ['firstName', 'John'], ['lastName', 'Doe'], ['age', 20] ]``` |
+---
 
+## :sparkles: Table of all(2) methods used by JSON object:
+JSON (**J**ava**S**cript **O**bject **N**otation) is Open-standard file format that uses text to transmit data objects. JSON is language independent. JSON is "self-describing" and easy to understand.
+JSON Usage:
+* Exchange data between browser and server
+* JSON is a lightweight format compared to XML
+* JavaScript has built-in functions to parse JSON so it's easy to use
+* JSON uses human-readable text to transmit data
+
+
+Method description | Returns |
+------------------ | ------- |
+[*JSON.parse(text);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) Parses a JSON string, constructing the JavaScript value or object described by the string | an object |
+[*JSON.stringify();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) Converts a JavaScript object or value to a JSON string | a JSON string |
+
+## :owl: Table with simple examples: 
+
+Examples | Returns |
+-------- | ------- |
+```JSON.parse('{"x":5, "y":6, "z":"7"}');``` | ```{'x': 5, 'y': 6, 'z': '7'}``` |
+```JSON.stringify({x: 5, y: 6, z: '7'});``` | ```'{"x":5, "y":6, "z":"7"}'``` |
 ---
 
 ## :owl: Pattern tasks:
 *For examples, this initial object is used:*
 ```javascript
-                    let obj = {
+                    let person = {
                             firstName: 'John',
                             lastName: 'Doe',
                             age: 20
@@ -50,16 +71,16 @@ Examples | Returns |
 > John
 ###### 1.1. Implementation:
 ```javascript
-obj.firstName;
+person.firstName;
 ```
 ###### 1.2. Implementation:
 ```javascript
-obj['firstName'];
+person['firstName'];
 ```
 ###### 1.3. Implementation:
 ```javascript
 let prop = 'firstName';
-obj[prop];
+person[prop];
 ```
 ***
 
@@ -71,7 +92,7 @@ obj[prop];
 ```javascript
 let fewProp = ['lastName', 'age'];
 for (let prop of fewProp) {
-    obj[prop]; 
+    person[prop]; 
 }
 ```
 ***
@@ -79,12 +100,12 @@ for (let prop of fewProp) {
 > [ 'firstName', 'lastName', 'age' ]
 ###### 3.1. Implementation:
 ```javascript
-Object.keys(obj);
+Object.keys(person);
 ```
 > 'firstName', 'lastName', 'age'
 ###### 3.2. Implementation:
 ```javascript
-for (let key in obj) {
+for (let key in person) {
     ...key...
 }
 ```
@@ -93,48 +114,98 @@ for (let key in obj) {
 > [ John, Doe, 20 ]
 ###### Implementation:
 ```javascript
-Object.values(obj);
+Object.values(person);
 ```
 ***
 #### 5. Requirement: Return object. All of pairs (_PROPERTY:VALUE_), like object:
 > { firstName: John, lastName: Doe, age: 20 }
 ###### Implementation:
 ```javascript
-obj;
+person;
 ```
 ***
 #### 6. Requirement: Return array of arrays. All of pairs (_PROPERTY:VALUE_), like array:
 > [ [firstName, John], [lastName, Doe], [age, 20] ]
 ###### Implementation:
 ```javascript
-Object.entries(obj);
+Object.entries(person);
 ```
 ***
 #### 7. Requirement: Return strings. All of pairs (_PROPERTY:VALUE_), like strings:
-> firstName: Peter
+> firstName: John
 
-> lastName: Pan
+> lastName: Doe
 
 > age: 20
-###### Implementation:
+###### 7.1. Implementation: Destructoring syntax. New in EcmaScript 6! for...of and Object.entries(...);
 ```javascript
 let entries = Object.entries(person);
 for (let [key, value] of entries) {
-    console.log(`${key}: ${value}`);
+     console.log(`${key}: ${value}`);
+}
+```
+###### 7.2. Implementation: for...of and Object.entries(...);
+```javascript
+for (const tuple of Object.entries(person)) {
+     const key = tuple[0];
+     const value = tuple[1];
+
+     console.log(`${key}: ${value}`);
+}
+```
+###### 7.3. Implementation: Object.entries(...) and forEach(...);
+```javascript
+Object.entries(person)
+      .forEach(tuple => console.log(tuple.join(': ')));
+```
+###### 7.4. Implementation: for...in
+```javascript
+for (const key in person) {
+     const value = person[key];
+
+     console.log(`${key}: ${value}`);
 }
 ```
 ***
-#### 8. Requirement: Return properties SORTED strings. All of pairs (_PROPERTY:VALUE_), like strings:
+#### 8. Requirement: Sorting an object by properties
 > age: 20
 
-> firstName: Peter
+> firstName: John
 
-> lastName: Pan
+> lastName: Doe
 ###### Implementation:
 ```javascript
 let entries = Object.entries(person).sort((a, b) => a > b);
 for (let [key, value] of entries) {
-    console.log(`${key}: ${value}`);
+     console.log(`${key}: ${value}`);
+}
+```
+***
+#### 8. Requirement: Sorting an array of objects by properties. First sort priority - by 'first name' (in ascending order A-Z). Second sort - by 'age' (in descending order 9-0)
+> First sort result: -------|------ Second (final) sort result:
+
+--------------------------------|--------------------------
+
+> James at 7 ------------|----------- Maya at 44
+
+> John at 20 -------------|----------- John at 20
+
+> Maya at 44 ------------|----------- James at 7
+
+> Mohn at 4 --------------|----------- Mohn at 4
+###### Implementation:
+```javascript
+let arrOfObjPerson = [ {firstName: 'John', lastName: 'Doe', age: 20},
+                       {firstName: 'Mohn', lastName: 'Doe', age: 4},
+                       {firstName: 'Maya', lastName: 'Bond', age: 44},
+                       {firstName: 'James', lastName: 'Bond', age: 7}
+];
+
+arrOfObjPerson.sort((a, b) => a.firstName.localeCompare(b.firstName));
+arrOfObjPerson.sort((a, b) => a.age < b.age));
+
+for (let person of arrOfObjPerson) {
+     console.log(`${person.firstName} at ${person.age}`);
 }
 ```
 ***
