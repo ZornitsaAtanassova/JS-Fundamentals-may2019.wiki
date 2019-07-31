@@ -16,7 +16,7 @@ Method description | Returns | Changes the ... | Does not change the ... |
 :bangbang: Since the returned results are mostly arrays, the array methods can be applied chaining!
 
 ## :owl: Table with simple examples:
-*For examples, these initial object is used:* 
+*For examples, this initial object is used:* 
 ```javascript
                     let obj = {
                             firstName: 'John',
@@ -38,7 +38,7 @@ Examples | Returns |
 ---
 
 ## :owl: Pattern tasks:
-*For examples used this initial object:*
+*For examples, this initial object is used:*
 ```javascript
                     let obj = {
                             firstName: 'John',
