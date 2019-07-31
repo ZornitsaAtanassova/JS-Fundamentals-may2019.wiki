@@ -6,12 +6,12 @@ _<p align=center>**In progress...**</p>_
 
 ## :sparkles: Table of frequently used object methods:
 
-Method description | Returns | Changes the ... | Does not change the ... |
------------------- | ------- |---------------- | ------------------------- |
-[*Object.keys(obj);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys) Returns an array of a given object's own property names, in the same order as we get with a normal loop | an array of properties like **strings** | :heavy_multiplication_x: | :heavy_check_mark: |
-[*Object.values(obj);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values) Returns an array of a given object's own enumerable property values, in the same order as that provided by a for...in loop | an array of values in theirs data type |  |  | 
-[*Object.entries(obj);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries) Returns an array of a given object's own enumerable string-keyed property [key, value] pairs | an array of arrays of key-value tuples |  |  |
-[*Object.getOwnPropertyNames(obj);*]() |  |  |  |
+Method description | Returns |
+------------------ | ------- |
+[*Object.keys(obj);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys) Returns an array of a given object's own property names, in the same order as we get with a normal loop | an array of properties like **strings** |
+[*Object.values(obj);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values) Returns an array of a given object's own enumerable property values, in the same order as that provided by a for...in loop | an array of values in theirs data type |
+[*Object.entries(obj);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries) Returns an array of a given object's own enumerable string-keyed property [key, value] pairs | an array of arrays of key-value tuples |
+[*Object.getOwnPropertyNames(obj);*]() |  |
 
 :bangbang: Since the returned results are mostly arrays, the array methods can be applied chaining!
 
@@ -30,10 +30,9 @@ Examples | Returns |
 ```Object.keys(obj);``` | ```['firstName', 'lastName', 'age']``` |
 ```Object.keys(obj).length;``` | ```3``` |
 ```Object.getOwnPropertyNames(obj).length;``` | ```3``` |
+--------------------- | ------
 ```Object.values(obj);``` | ```['John', 'Doe', 20]``` |
 ```Object.entries(obj);``` | ```[ ['firstName', 'John'], ['lastName', 'Doe'], ['age', 20] ]``` |
-```Object.nnn(obj);``` | ```nnn``` |
-|  |  |
 
 ---
 
