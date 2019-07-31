@@ -1,8 +1,9 @@
-## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the object methods</p>_
+## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the [Оbject](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) methods</p>_
 _<p align=center>**In progress...**</p>_
 
 
 ***
+[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) is one of [JavaScript Standard Built-in objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects).
 
 ## :sparkles: Table of frequently used object methods:
 
@@ -11,7 +12,6 @@ Method description | Returns |
 [*Object.keys(obj);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys) Returns an array of a given object's own property names, in the same order as we get with a normal loop | an array of properties like **strings** |
 [*Object.values(obj);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values) Returns an array of a given object's own enumerable property values, in the same order as that provided by a for...in loop | an array of values in theirs data type |
 [*Object.entries(obj);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries) Returns an array of a given object's own enumerable string-keyed property [key, value] pairs | an array of arrays of key-value tuples |
-[*Object.getOwnPropertyNames(obj);*]() |  |
 
 :bangbang: Since the returned results are mostly arrays, the array methods can be applied chaining!
 
@@ -36,7 +36,7 @@ Examples | Returns |
 ---
 
 ## :sparkles: Table of all(2) methods used by JSON object:
-JSON (**J**ava**S**cript **O**bject **N**otation) is Open-standard file format that uses text to transmit data objects. JSON is language independent. JSON is "self-describing" and easy to understand.
+[JSON](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON) (**J**ava**S**cript **O**bject **N**otation) is Open-standard file format that uses text to transmit data objects. Also, it is one of [JavaScript Standard Built-in objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects). JSON is language independent. JSON is "self-describing" and easy to understand.
 JSON Usage:
 * Exchange data between browser and server
 * JSON is a lightweight format compared to XML
@@ -46,8 +46,8 @@ JSON Usage:
 
 Method description | Returns |
 ------------------ | ------- |
-[*JSON.parse(text);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) Parses a JSON string, constructing the JavaScript value or object described by the string | an object |
-[*JSON.stringify();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) Converts a JavaScript object or value to a JSON string | a JSON string |
+[*JSON.parse(text in JSON format);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) Parses a JSON string, constructing the JavaScript value or object described by the string | an object |
+[*JSON.stringify(object, replacer, space]);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) Converts a JavaScript object or value to a JSON string | a JSON string |
 
 ## :owl: Table with simple examples: 
 
@@ -55,6 +55,7 @@ Examples | Returns |
 -------- | ------- |
 ```JSON.parse('{"x":5, "y":6, "z":"7"}');``` | ```{'x': 5, 'y': 6, 'z': '7'}``` |
 ```JSON.stringify({x: 5, y: 6, z: '7'});``` | ```'{"x":5, "y":6, "z":"7"}'``` |
+```JSON.stringify({x: 5, y: 6}, null, 4);``` | ```'{ "x": 5, "y": 6 }'``` |
 ---
 
 ## :owl: Pattern tasks:
@@ -206,6 +207,21 @@ arrOfObjPerson.sort((a, b) => a.age < b.age));
 
 for (let person of arrOfObjPerson) {
      console.log(`${person.firstName} at ${person.age}`);
+}
+```
+***
+#### 9. Requirement: Short declaring (syntax sugar)
+
+###### Implementation:
+```javascript
+function person(firstName, middleName, lastName) {
+    let age = 22;
+    let person = {
+        firstName,
+        middleName,
+        lastName,
+        age
+    };
 }
 ```
 ***
