@@ -231,4 +231,5 @@ Pattern | String | Output | Matches |
 ###### _<p align=center>:point_right: [SoftUni, JS Fundamentals Module may 2019](https://softuni.bg) :eyes:</p>_
 ###### _<p align=center>:point_right: [RegExr.com - An online tool to learn, build, & test Regular Expressions](https://regexr.com/) :eyes:</p>_
 ###### _<p align=center>:point_right: [RegEx101.com - Online RegEx tester and debugger](https://regex101.com/) :eyes:</p>_
+###### _<p align=center>:point_right: [Regex Cross­word.com - Crossword puzzle game of nerdy regex fun!](https://regexcrossword.com/) :eyes: :grin:</p>_
 ***
