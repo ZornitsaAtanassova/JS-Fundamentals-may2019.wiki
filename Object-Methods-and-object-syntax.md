@@ -16,7 +16,7 @@ let objName = {
     property1: value,
     property2: value,
     ...
-}
+};
 
 // or:
 
@@ -30,7 +30,7 @@ class ClassName {
         this.property2 = property2;
         ...
     }
-}
+};
 ```
 
 ## :sparkles: Table of frequently used object methods:
