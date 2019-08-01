@@ -1,5 +1,5 @@
-## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the string methods</p>_
-_<p align=center>**In progress...**</p>_
+## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the [string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) methods</p>_
+_<p align=center>'**Enjoy!** :kissing_closed_eyes::grin:';</p>_
 
 
 ***
@@ -191,4 +191,5 @@ console.log(censorWords(strC, censorList));
 ```
 ***
 #### 6. Requirement: ... 
+_<p align=center>In progress...</p>_
 ***
