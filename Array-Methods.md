@@ -1,5 +1,6 @@
-## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the array methods</p>_
-_<p align=center>I hope it is useful to you as well!</p>_
+## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the [array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) methods</p>_
+_<p align=center>It is my first Wiki :blush:. I hope it is useful to you as well!</p>_
+_<p align=center>[ **Enjoy!** :kissing_closed_eyes::grin: ];</p>_
 
 
 ***
@@ -25,7 +26,7 @@ Method description | Returns | Changes the array | Does not change the array |
 [*splice();*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice) Changes the contents of an array by **removing** or **replacing** existing elements and/or **adding** new elements | **changed array** and **new array** | :heavy_check_mark: | :heavy_multiplication_x: |
  |  |  |  |  | 
 ---
-## :sparkles: Table with simple examples:
+## :owl: Table with simple examples:
 *For examples, this initial array is used:* ```let arr = ['a', 'b'];```
 
 Examples | Returns | Original array |
