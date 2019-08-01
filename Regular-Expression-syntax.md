@@ -1,11 +1,11 @@
 ## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the [Regular Expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) syntax</p>_
-_<p align=center>**In progress...**</p>_
+_<p align=center>/^ **Enjoy!** :kissing_closed_eyes::grin: $/;</p>_
 
 
 ***
 Regular expressions are patterns of character combinations. They are most often used to **validate** input data strings or to **match**, **replace**, **extract** or **split** data from a text by pattern. In JavaScript, regular expressions are also objects from JS Global Standard Built-in objects - RegExp. Regular expressions vary between programming languages. Of course, there’s a lot in common, but they are somewhat different in Perl, Ruby, PHP, etc. For long and complex regular expressions, comments are recommended!
 
-There are 4 directions to learn regular expression syntax: Patterns(Модели), Modifiers(Флагове), Metacharacters(Метасимволи) and Quantifiers!
+> :bangbang: There are some basic things to learn regular expression syntax: **Modifiers**(Флагове), **Patterns**(Модели) including: **Sets**, **Ranges**, **Metacharacters**, **Groups**, **Anchors** and **Quantifiers**!
 
 ## :sparkles: Basic syntax:
 ### 1. Declaring:
@@ -95,9 +95,9 @@ Is,Is
 
 ## :sparkles: Character Classes and Predefined Classes
 
-**Character Classes** match a character from a specific Sets `/.../` `/[...]/` or Ranges `/[...-...]/`.
+**Character Classes** match a character from a specific **Sets** `/.../` `/[...]/` or **Ranges** `/[...-...]/`.
 
-There are **Predefined Character Classes** and you can also define your own sets. Тhey represents the most common symbols in a string. Still called - Metacharacter `/\.../`.
+There are **Predefined Character Classes** and you can also define your own sets. Тhey represents the most common symbols in a string. Still called - **Metacharacter** `/\.../`.
 
 Търсенето се прави по кодовете на символите от кодовите таблици, като ASCII:
 ![Image of pattern anatomy](https://github.com/ZornitsaAtanassova/JS-Fundamentals-may2019/blob/master/31.LAB_RegularExpression-17.07/ASCII.png)
@@ -112,11 +112,11 @@ Syntax |Set, Range or Metacharacter | Description |
 `[A-C]` | range | Matches a character having a character code **between** the two specified characters inclusive. _Търся или `A` или `B` или `C`!_ |
 ------ | ------ | _Range as Metacharacter - Шаблонен диапазон:_ |
 `\w` | range of alpha-numerics | Matches any **word** character (**alphabetic, numeric & underscore**). Only matches **low-ASCII** characters. No accented, that means: non-roman, non-cyrillic or hieroglyphics characters. Equivalent to **[A-Za-z0-9_]**. _Търся от `A` до `B` и от `a` до `z` и от `0` до `9`, включително `_`!_ |
-`\W` | range of not alpha-numeric | Matches any character that is **not a word** character (**white-spaces, non-roman, non-cyrillic, hieroglyphics, special symbols**, etc.). Equivalent to **[^A-Za-z0-9_]**. _Търся или ` ` или ` ____ ` или :arrow_heading_down: или `Ю`... или `â`... или `字`... или `@` `#` `&` `^` `+`...!_ |
+`\W` | range of not alpha-numeric | Matches any character that is **not a word** character (**whitespaces, non-roman, non-cyrillic, hieroglyphics, special symbols**, etc.). Equivalent to **[^A-Za-z0-9_]**. _Търся или ` ` или ` ____ ` или :arrow_heading_down: или `Ю`... или `â`... или `字`... или `@` `#` `&` `^` `+`...!_ |
 `\d` | range of decimal digits | Matches any **digit** character (0-9). Equivalent to **[0-9]**. _Търся от `0` до `9`!_ |
 `\D` | range of not digits | Matches any character that is **not a digit** character (0-9). Equivalent to **[^0-9]**. _Търся ВСИЧКО без от `0` до `9`!_ |
-`\s` | range of white-spaces | Matches any **white-space** character (**spaces, tabs, line breaks** :arrow_heading_down:). _Търся или ` ` или ` ____ ` или :arrow_heading_down:!_ |
-`\S` | range of not white-spaces | Matches any character that is **not a white-space** character (alphabetic, numeric, special symbols, non-roman, non-cyrillic, hieroglyphics, etc.). _Търся ВСИЧКО без ` `, ` ____ `, :arrow_heading_down:!_ |
+`\s` | range of whitespaces | Matches any **whitespace** character (**spaces, tabs, line breaks** :arrow_heading_down:). _Търся или ` ` или ` ____ ` или :arrow_heading_down:!_ |
+`\S` | range of not whitespaces | Matches any character that is **not a whitespace** character (alphabetic, numeric, special symbols, non-roman, non-cyrillic, hieroglyphics, etc.). _Търся ВСИЧКО без ` `, ` ____ `, :arrow_heading_down:!_ |
 `[.]` | expect :arrow_heading_down: | Matches any character **except linebreaks :arrow_heading_down:**. Equivalent to **[^\n\r]**. _Търся ВСИЧКО без :arrow_heading_down:!_ |
 `[\w\W]` | any | _Търся абсолютно ВСИЧКО!_ |
 `[\s\S]` | any | _Търся абсолютно ВСИЧКО!_ |
@@ -184,7 +184,7 @@ Anchors are unique in that they match a position within a string (same index), n
 
 Syntax |Meaning | Description |
 ------ | ------ | ----------- |
-`^` | beginning | Matches the **beginning** **of the string**, or the beginning **of a line** if the multiline flag (m) is enabled. This matches a position, not a character |
+`^` | beginning | Matches the **beginning** **of the string**, or the beginning **of a line** if the multiline flag (m) is enabled. This matches a position, not a character. _Низа и/или новия ред (ако е включен флага "m") трябва да започва само с указаното след човката_ |
 `$` | end | Matches the **end** of the string, or the end of a line if the multiline flag (m) is enabled. This matches a position, not a character |
 `\b` | word boundary | Matches a word **boundary** position between a word character and non-word character or position (start/end of the string). See the word character class (w) for more info |
 `\B` | not word boundary | Matches **any** position that **is not a word boundary**. This matches a position, not a character |
@@ -220,6 +220,14 @@ Syntax |Meaning | Description |
 Pattern | String | Output | Matches |
 ------- | ------ | ------ | ------- |
 `/(<(\w+).*>(.*)<\/\2>)/g` | `<a href="...">a@4 1&</a>` | `<a href="...">a@4 1&</a>` | 1 |
+---
+
+## :owl: Pattern tasks:
+String and expected result | Pattern |
+-------------------------- | ------- |
+'`How to do...?`' | `/(^[WHIAC][\w]+)[\w\W]+([\?]$)/gm` |
+'`How` to do...`?`' | `/(^[WHIAC][\w]+)\|([\?]$)/gm` |
+... | ... |
 
 ***
 ## _<p align=center>:point_down: References:</p>_
