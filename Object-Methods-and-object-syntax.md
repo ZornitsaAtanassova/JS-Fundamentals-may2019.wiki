@@ -1,9 +1,37 @@
-## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the [Оbject](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) methods</p>_
+## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of JS objects and [Оbject](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) methods</p>_
 _<p align=center>**In progress...**</p>_
 
 
 ***
-[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) is one of [JavaScript Standard Built-in objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects).
+[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) is one of [JavaScript Standard Built-in objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects). 
+
+JavaScript variables are containers for data values. Objects are variables too. But objects can contain many values. For example, in real life, a car is an object. A car has properties like weight and color, and methods like start and stop:
+![Image of object in real life](https://github.com/ZornitsaAtanassova/JS-Fundamentals-may2019/blob/master/20.LAB_Objects-and-Classes-19.06/objectInRealLife.png)
+All cars have the same **properties**, but the property values differ from car to car. All cars have the same **methods**, but the methods are performed at different times (Methods are actions that can be performed on objects. Methods are stored in properties as function definitions).
+
+**Object Definition syntax:**
+The Object constructor creates an object wrapper. The Object can be defined (and create) in 2 ways - with an object literal and called as a constructor:
+```javascript
+let objName = {
+    property1: value,
+    property2: value,
+    ...
+}
+
+// or:
+
+let objName = new Object(values, ...);
+```
+**Class Definition syntax:**
+```javascript
+class ClassName {
+    constructor(property1, property2, ...) {
+        this.property1 = property1;
+        this.property2 = property2;
+        ...
+    }
+}
+```
 
 ## :sparkles: Table of frequently used object methods:
 
