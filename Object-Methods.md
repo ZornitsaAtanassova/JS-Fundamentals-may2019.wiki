@@ -47,7 +47,7 @@ JSON Usage:
 Method description | Returns |
 ------------------ | ------- |
 [*JSON.parse(text in JSON format);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) Parses a JSON string, constructing the JavaScript value or object described by the string | an object |
-[*JSON.stringify(object, replacer, space]);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) Converts a JavaScript object or value to a JSON string | a JSON string |
+[*JSON.stringify(object, replacer, space);*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) Converts a JavaScript object or value to a JSON string | a JSON string |
 
 ## :owl: Table with simple examples: 
 
