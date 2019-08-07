@@ -1,5 +1,6 @@
 ## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the [RegExp](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) object methods</p>_
-_<p align=center>**In progress...**</p>_
+_<p align=center>In progress...</p>_
+_<p align=center>/^ **Enjoy!** :kissing_closed_eyes::grin: $/;</p>_
 
 
 ***
@@ -81,4 +82,5 @@ Examples | Returns |
 ```
 ***
 #### 2. Requirement: ... 
+_<p align=center>In progress...</p>_
 ***
