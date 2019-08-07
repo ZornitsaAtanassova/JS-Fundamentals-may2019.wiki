@@ -1,5 +1,5 @@
 ## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of the [Regular Expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) syntax</p>_
-_<p align=center>/ (^**Enjoy,**\s[A-Z][a-z]+**!**)\s([:kissing_closed_eyes:]{4,}[:grin:]?)([\s\S]*)$ /gm;</p>_
+_<p align=center>/ (^**Enjoy,**\s[A-Z][a-z]+**!**)\s([:kissing_closed_eyes:]{1000,}[:grin:]?)([\s\S]*)$ /gm;</p>_
 
 
 ***
