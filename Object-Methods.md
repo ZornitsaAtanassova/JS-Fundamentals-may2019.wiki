@@ -1,5 +1,5 @@
 ## _<p align=center>Quick Reference:</p>_ _<p align=center>A simple description of JS objects and [Оbject](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) methods</p>_
-_<p align=center>**In progress...**</p>_
+_<p align=center>{ **Enjoy!** :kissing_closed_eyes::grin: };</p>_
 
 
 ***
